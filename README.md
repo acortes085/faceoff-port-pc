@@ -33,11 +33,44 @@ Descarga el zip de la última versión en **Releases**, que trae `faceoff.exe` y
 
 Ejecuta `faceoff.exe`. En la misma carpeta tienen que estar estos archivos:
 
-- `SDL2.dll`: de [SDL2 2.32.10](https://github.com/libsdl-org/SDL/releases/tag/release-2.32.10), en la versión x64 para MinGW.
-- `faceoff.adf`: el disquete original de *Face-Off - Ice Hockey (1991)(Krisalis)(M5)[cr SR]*.
-- `cram_limpia.bin`: un volcado de la Chip RAM (512 KB) hecho con WinUAE con ese mismo disquete, en el menú principal recién cargado.
+- `SDL2.dll`: de [SDL2 2.32.10](https://github.com/libsdl-org/SDL/releases/tag/release-2.32.10), en la versión x64 para MinGW. Va dentro del zip de Releases.
+- `faceoff.adf`: la imagen de disquete *Face-Off - Ice Hockey (1991)(Krisalis)(M5)[cr SR].adf*, renombrada a `faceoff.adf`. **Tiene que ser exactamente esa versión** (ver la tabla de abajo): otras versiones del juego no funcionan.
+- `cram_limpia.bin`: los primeros 512 KB de la Chip RAM del Amiga, sacados de un estado guardado de WinUAE con ese mismo disquete, en el menú principal recién cargado. Se explica paso a paso justo debajo.
 
 **Los dos últimos no están en el repositorio**, porque contienen el juego original. Tienes que ponerlos tú.
+
+### Qué `.adf` hace falta
+
+Solo funciona con esta imagen. Comprueba que la tuya coincide:
+
+| | |
+|---|---|
+| Nombre | `Face-Off - Ice Hockey (1991)(Krisalis)(M5)[cr SR].adf` |
+| Tamaño | 901 120 bytes |
+| CRC32 | `7E4D9F0A` |
+| MD5 | `75f0348aa7b6bbca92a43253c69086ef` |
+| SHA-1 | `b7c9c961f8dc8bef1a2d2ea8e949f8c8aa152eff` |
+
+La variante `[f AGA AFL]` es otra imagen distinta y **no vale**. Para comprobarlo en Windows: `certutil -hashfile faceoff.adf MD5`.
+
+### Cómo generar `cram_limpia.bin`
+
+Solo hay que hacerlo una vez. Necesitas [WinUAE](https://www.winuae.net/), [Python 3](https://www.python.org/downloads/) y el `faceoff.adf`.
+
+1. **Configura WinUAE** con un Amiga 500 de serie: procesador 68000, chipset OCS o ECS y 512 KB de Chip RAM. Hace falta una ROM de Kickstart 1.3 o 2.x, que WinUAE no incluye.
+2. **Inserta `faceoff.adf`** (la versión de la tabla anterior) en DF0 y arranca. El juego carga solo.
+3. **Espera al menú principal** y no toques nada más. Hazlo con el ratón quieto: el estado guardado también recoge la posición del ratón.
+4. **Guarda el estado** desde la ventana de configuración de WinUAE (F12), en la pestaña *Savestates*, con el botón *Save state*. Llámalo `faceoff.uss`.
+5. **Extrae la Chip RAM** con el script de este repositorio. Ponlo todo en la misma carpeta y ejecuta:
+
+   ```
+   python herramientas\extraer_cram.py faceoff.uss cram_limpia.bin
+   ```
+
+   Debe decir `Listo: cram_limpia.bin (524288 bytes)`.
+6. **Copia `cram_limpia.bin`** junto a `faceoff.exe`.
+
+Si el menú sale con la pantalla en negro, con el ratón descolocado o el juego no arranca, repite desde el paso 2 y guarda el estado cuando el menú esté completo.
 
 ### Controles
 
