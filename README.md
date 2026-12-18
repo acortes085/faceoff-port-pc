@@ -102,6 +102,8 @@ Genera `faceoff.exe`. Para que funcione, `SDL2.dll` tiene que estar en la misma 
 
 El código de este port se publica con licencia [MIT](LICENSE). La licencia solo cubre el código del port, no el juego original.
 
+**Excepción:** `motor.inc`, `musica.inc` y `campeon.inc` los genera `traductor.py` traduciendo automáticamente el código 68000 del juego original. Son una obra derivada del código de Krisalis, así que la licencia MIT **no** los cubre. Se incluyen para que el port se pueda compilar sin pasos extra.
+
 ## Aviso
 
 Face-Off es © 1991 Krisalis Software. Este proyecto es una reconstrucción hecha por afición. Los archivos `cram_limpia.bin` y `faceoff.adf` contienen el juego original y no deben distribuirse.
