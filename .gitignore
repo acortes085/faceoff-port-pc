@@ -1,0 +1,15 @@
+# Datos del juego original (con copyright): cada uno pone los suyos
+*.bin
+*.adf
+*.uss
+
+# Desensamblados de Ghidra
+herramientas/*_f.txt
+herramientas/*_f2.txt
+herramientas/pa_*.txt
+
+# Compilado, bibliotecas y partidas grabadas
+*.exe
+*.dll
+*.o
+partidas/

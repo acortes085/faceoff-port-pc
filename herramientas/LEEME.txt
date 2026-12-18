@@ -1,0 +1,61 @@
+HERRAMIENTAS DEL PORT DE FACE-OFF
+=================================
+
+Esta carpeta tiene el traductor del 68000 a C (traductor.py) y los archivos
+de configuracion con los que se generan motor.inc, musica.inc y campeon.inc.
+
+Los .inc ya estan generados y en la raiz del proyecto: para COMPILAR el juego
+no hace falta nada de esta carpeta. Solo la necesitas si quieres regenerarlos.
+
+
+QUE HAY AQUI
+------------
+traductor.py              Traductor automatico de 68000 a C.
+envueltas.txt             Funciones del motor portadas a mano. El codigo
+                          generado las llama como h_XXXX.
+envueltas.txt.raices      Puntos de entrada que llama el bucle principal
+                          portado a mano.
+envueltas_musica.txt      Lo mismo para el reproductor de musica
+(y su .raices)            (musica.inc).
+envueltas_campeon.txt     Lo mismo para la secuencia de campeon
+(y su .raices)            (campeon.inc).
+
+
+QUE NO ESTA EN EL REPOSITORIO (y por que)
+-----------------------------------------
+Contienen o derivan del juego original (con copyright), asi que cada uno
+tiene que obtenerlos con su propio disquete:
+
+  faceoff.adf        Face-Off - Ice Hockey (1991)(Krisalis)(M5)[cr SR]
+  cram_limpia.bin    Volcado de la Chip RAM (512 KB) hecho con WinUAE con
+                     ese disquete, en el menu principal recien cargado.
+  partido_ram.bin    cram_limpia.bin con el motor del partido (0x3AC6E bytes
+                     del sector 0x102 del ADF) copiado en la direccion 0x1000.
+  pa_full.txt        Desensamblado de Ghidra del motor (script FuncAsm.java).
+  pa_extra.txt       Desensamblado adicional de Ghidra (mismo script).
+
+Los desensamblados *_f.txt, *_f2.txt y pa_*.txt estan en el .gitignore.
+
+
+COMO REGENERAR motor.inc
+------------------------
+Hace falta Python 3. Desde esta carpeta:
+
+  python traductor.py partido_ram.bin ../motor.inc envueltas.txt pa_full.txt pa_extra.txt
+
+Los argumentos son: volcado de memoria, archivo de salida, funciones
+portadas a mano, y los desensamblados de Ghidra.
+
+musica.inc y campeon.inc se generan igual, con sus archivos
+envueltas_musica.txt y envueltas_campeon.txt.
+
+Los .inc generados dicen "no editar a mano": si algo hay que cambiar, se
+cambia en el traductor o en las funciones portadas a mano, y se regenera.
+
+
+NOTAS
+-----
+- El codigo generado imita los registros y los flags del 68000, por eso
+  no esta pensado para leerse.
+- Cada funcion lleva en el nombre la direccion original del Amiga
+  (m_d18a = rutina de 0xD18A).
