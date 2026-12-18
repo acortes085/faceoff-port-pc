@@ -151,6 +151,11 @@ int amiga_iniciar(const char* volcado, int escala) {
     textura = SDL_CreateTexture(render, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, ANCHO, ALTO);
     if (!ventana || !render || !textura) { printf("SDL: %s\n", SDL_GetError()); return 0; }
 
+    // La semilla del generador aleatorio del juego (0x7494, dentro del código) viene fija en el
+    // volcado: se cambia por una que dependa de la hora para que cada partida sea distinta.
+    uint32_t semilla = (uint32_t)SDL_GetPerformanceCounter() ^ (uint32_t)SDL_GetTicks() * 2654435761u;
+    wr32(0x7494, semilla ? semilla : 1u);
+
     for (int i = 0; i < 0x80; i++) wr8(TECLAS + i, 0);   // ninguna tecla pulsada
     // Los contadores del ratón siguen donde los dejó el Amiga al hacer el volcado
     // (última lectura de JOY0DAT guardada por el juego en 0xA90C); si no, el puntero salta.
